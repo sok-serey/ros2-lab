@@ -1,0 +1,6 @@
+#!/bin/bash
+# Waits for the X display, then starts the XFCE desktop
+export DISPLAY=:1 HOME=/home/student USER=student
+for i in $(seq 1 50); do [ -S /tmp/.X11-unix/X1 ] && break; sleep 0.2; done
+cd "$HOME"
+exec dbus-launch --exit-with-session startxfce4

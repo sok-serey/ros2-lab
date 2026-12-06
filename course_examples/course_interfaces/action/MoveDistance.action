@@ -1,0 +1,11 @@
+# Goal
+float32 distance   # m, positive = forward, negative = backward
+float32 speed      # m/s, 0 = default (0.15)
+---
+# Result
+bool success
+float32 traveled   # m
+---
+# Feedback
+float32 traveled   # m
+float32 remaining  # m

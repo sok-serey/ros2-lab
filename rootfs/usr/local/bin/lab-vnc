@@ -1,0 +1,6 @@
+#!/bin/bash
+# Virtual X display :1 served over VNC on localhost:5901 (only noVNC can reach it)
+exec /usr/bin/Xvnc :1 \
+  -geometry "${VNC_RESOLUTION:-1600x900}" -depth 24 \
+  -rfbport 5901 -localhost -SecurityTypes None \
+  -AlwaysShared -AcceptSetDesktopSize=1 -dpi 96

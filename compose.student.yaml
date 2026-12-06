@@ -1,0 +1,18 @@
+# ROS 2 Lab — student version. Do not edit; settings are in the .env file.
+name: ros2-lab
+services:
+  lab:
+    image: ${LAB_IMAGE}
+    container_name: ros2-lab
+    hostname: ros2-lab
+    ports:
+      - "127.0.0.1:6080:6080"   # desktop  -> http://localhost:6080
+      - "127.0.0.1:8080:8080"   # VS Code  -> http://localhost:8080
+    shm_size: "2gb"
+    environment:
+      - VNC_RESOLUTION=${VNC_RESOLUTION:-1600x900}
+    volumes:
+      - ros2_ws:/home/student/ros2_ws        # your code, kept between restarts
+      - ./shared:/home/student/shared        # this "shared" folder = ~/shared in the lab
+volumes:
+  ros2_ws: {}

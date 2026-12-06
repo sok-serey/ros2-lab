@@ -1,0 +1,15 @@
+#!/bin/bash
+# Quick health check of the ROS 2 lab environment
+source /opt/ros/jazzy/setup.bash
+ok(){ printf "  \e[32m✔\e[0m %s\n" "$1"; }
+bad(){ printf "  \e[31m✘\e[0m %s\n" "$1"; }
+echo "ROS 2 Lab — environment check"
+echo "  Ubuntu : $(. /etc/os-release; echo $PRETTY_NAME)"
+echo "  ROS 2  : ${ROS_DISTRO}"
+echo "  Gazebo : $(gz sim --version 2>/dev/null | head -1 || echo 'not found')"
+echo "  OpenGL : $(DISPLAY=${DISPLAY:-:1} glxinfo -B 2>/dev/null | grep -m1 'renderer string' | cut -d: -f2)"
+for p in turtlesim rviz2 ros_gz_sim turtlebot3_gazebo turtlebot3_teleop nav2_bringup slam_toolbox; do
+  ros2 pkg prefix $p >/dev/null 2>&1 && ok "$p" || bad "$p missing"
+done
+[ -d ~/ros2_ws/src ] && ok "workspace ~/ros2_ws" || bad "no ~/ros2_ws"
+echo "  TURTLEBOT3_MODEL=${TURTLEBOT3_MODEL}"

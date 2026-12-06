@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=rqt_graph
+Comment=See nodes and topics
+Icon=applications-system
+Exec=xfce4-terminal --title=rqt_graph -x bash -ic 'rqt_graph; exec bash'
+Terminal=false
+Categories=Development;Education;

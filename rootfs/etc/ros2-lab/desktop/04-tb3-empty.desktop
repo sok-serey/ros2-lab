@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=TurtleBot3 — empty world
+Comment=TurtleBot3 in an empty world
+Icon=applications-science
+Exec=xfce4-terminal --title=gazebo -x bash -ic 'ros2 launch turtlebot3_gazebo empty_world.launch.py; exec bash'
+Terminal=false
+Categories=Development;Education;

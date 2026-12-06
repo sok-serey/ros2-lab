@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Course examples
+Comment=Example code for every session
+Icon=folder
+Exec=thunar /home/student/course_examples
+Terminal=false
+Categories=Development;Education;

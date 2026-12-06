@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=TurtleBot3 — Gazebo world
+Comment=TurtleBot3 Burger in Gazebo Harmonic
+Icon=applications-science
+Exec=xfce4-terminal --title=gazebo -x bash -ic 'ros2 launch turtlebot3_gazebo turtlebot3_world.launch.py; exec bash'
+Terminal=false
+Categories=Development;Education;

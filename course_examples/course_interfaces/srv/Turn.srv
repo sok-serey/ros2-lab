@@ -1,0 +1,7 @@
+# Request: rotate in place. Positive = left (counter-clockwise)
+float32 angle_deg
+---
+# Response
+bool success
+float32 final_yaw_deg
+string message

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Turtlesim
+Comment=Start the turtlesim window
+Icon=applications-games
+Exec=xfce4-terminal --title=turtlesim -x bash -ic 'ros2 run turtlesim turtlesim_node; exec bash'
+Terminal=false
+Categories=Development;Education;

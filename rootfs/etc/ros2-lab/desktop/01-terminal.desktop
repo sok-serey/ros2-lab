@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Terminal
+Comment=Terminal with ROS 2 ready
+Icon=utilities-terminal
+Exec=xfce4-terminal --working-directory=/home/student/ros2_ws
+Terminal=false
+Categories=Development;Education;

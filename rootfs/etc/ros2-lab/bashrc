@@ -1,0 +1,20 @@
+
+# >>> ros2-lab >>>
+source /opt/ros/jazzy/setup.bash
+[ -f ~/ros2_ws/install/setup.bash ] && source ~/ros2_ws/install/setup.bash
+[ -f /usr/share/colcon_argcomplete/hook/colcon-argcomplete.bash ] && \
+  source /usr/share/colcon_argcomplete/hook/colcon-argcomplete.bash
+export TURTLEBOT3_MODEL=burger
+export ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-0}
+
+# Short-cuts used in class
+alias cb='cd ~/ros2_ws && colcon build --symlink-install && source install/setup.bash'
+alias sws='source ~/ros2_ws/install/setup.bash'
+alias ws='cd ~/ros2_ws'
+alias tb3empty='ros2 launch turtlebot3_gazebo empty_world.launch.py'
+alias tb3world='ros2 launch turtlebot3_gazebo turtlebot3_world.launch.py'
+alias tb3teleop='ros2 run turtlebot3_teleop teleop_keyboard'
+alias killsim='pkill -f "gz sim"; pkill -f ros_gz_bridge; pkill -f robot_state_publisher'
+
+PS1='\[\e[1;36m\](jazzy)\[\e[0m\] \[\e[1;32m\]\u@ros2-lab\[\e[0m\]:\[\e[1;34m\]\w\[\e[0m\]\$ '
+# <<< ros2-lab <<<

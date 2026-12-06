@@ -1,0 +1,19 @@
+# ROS 2 Lab — teacher / source version (can build the image locally)
+name: ros2-lab
+services:
+  lab:
+    image: ${LAB_IMAGE:-ros2-lab:jazzy}
+    build: .
+    container_name: ros2-lab
+    hostname: ros2-lab
+    ports:
+      - "127.0.0.1:6080:6080"   # desktop  -> http://localhost:6080
+      - "127.0.0.1:8080:8080"   # VS Code  -> http://localhost:8080
+    shm_size: "2gb"
+    environment:
+      - VNC_RESOLUTION=${VNC_RESOLUTION:-1600x900}
+    volumes:
+      - ros2_ws:/home/student/ros2_ws        # your code, kept between restarts
+      - ./shared:/home/student/shared        # a folder you can also open from Windows
+volumes:
+  ros2_ws: {}

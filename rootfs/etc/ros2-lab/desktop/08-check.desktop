@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Lab check
+Comment=Check that everything is installed
+Icon=dialog-information
+Exec=xfce4-terminal --hold -x bash -ic 'lab-check'
+Terminal=false
+Categories=Development;Education;

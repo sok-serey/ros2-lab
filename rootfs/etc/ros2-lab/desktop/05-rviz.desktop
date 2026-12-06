@@ -1,0 +1,9 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=RViz2
+Comment=3D visualisation
+Icon=applications-graphics
+Exec=xfce4-terminal --title=rviz2 -x bash -ic 'rviz2; exec bash'
+Terminal=false
+Categories=Development;Education;

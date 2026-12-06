@@ -1,0 +1,36 @@
+#!/bin/bash
+# Prepares the student's home on every start, then hands over to supervisord.
+set -e
+U=student
+H=/home/$U
+
+# 1) Workspace (lives in a Docker volume, may start empty / owned by root)
+mkdir -p "$H/ros2_ws/src"
+chown "$U:$U" "$H/ros2_ws" "$H/ros2_ws/src"
+
+# 2) Read-only course examples -> fresh copy each start (students' own work is in ros2_ws)
+rm -rf "$H/course_examples"
+cp -r /opt/course/examples "$H/course_examples"
+chown -R "$U:$U" "$H/course_examples"
+
+# 3) Shell setup (only added once)
+if ! grep -q ">>> ros2-lab >>>" "$H/.bashrc" 2>/dev/null; then
+  cat /etc/ros2-lab/bashrc >> "$H/.bashrc"
+fi
+
+# 4) Desktop: shortcuts, menu entries, XFCE defaults (no first-run panel prompt)
+mkdir -p "$H/Desktop" "$H/.local/share/applications" \
+         "$H/.config/xfce4/xfconf/xfce4-perchannel-xml"
+for f in /etc/ros2-lab/desktop/*.desktop; do
+  cp -n "$f" "$H/Desktop/" ; cp -f "$f" "$H/.local/share/applications/"
+done
+chmod +x "$H"/Desktop/*.desktop
+XF="$H/.config/xfce4/xfconf/xfce4-perchannel-xml"
+[ -f "$XF/xfce4-panel.xml" ] || cp /etc/xdg/xfce4/panel/default.xml "$XF/xfce4-panel.xml"
+cp -n /etc/ros2-lab/xfce/*.xml "$XF/" 2>/dev/null || true
+chown -R "$U:$U" "$H/Desktop" "$H/.local" "$H/.config" "$H/.bashrc"
+
+# 5) Clean stale X locks from a previous run
+rm -f /tmp/.X1-lock /tmp/.X11-unix/X1
+
+exec "$@"

@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<!-- Session 7 - a small differential-drive robot described in URDF -->
+<robot name="dclab_bot">
+  <material name="teal"><color rgba="0.05 0.49 0.53 1"/></material>
+  <material name="dark"><color rgba="0.1 0.1 0.1 1"/></material>
+  <material name="orange"><color rgba="0.98 0.45 0.09 1"/></material>
+
+  <link name="base_footprint"/>
+
+  <link name="base_link">
+    <visual>
+      <geometry><box size="0.30 0.20 0.08"/></geometry>
+      <material name="teal"/>
+    </visual>
+    <collision><geometry><box size="0.30 0.20 0.08"/></geometry></collision>
+  </link>
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint"/><child link="base_link"/>
+    <origin xyz="0 0 0.07"/>
+  </joint>
+
+  <link name="left_wheel">
+    <visual>
+      <origin rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.05" length="0.03"/></geometry>
+      <material name="dark"/>
+    </visual>
+  </link>
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="base_link"/><child link="left_wheel"/>
+    <origin xyz="0.05 0.12 -0.02"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <link name="right_wheel">
+    <visual>
+      <origin rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.05" length="0.03"/></geometry>
+      <material name="dark"/>
+    </visual>
+  </link>
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base_link"/><child link="right_wheel"/>
+    <origin xyz="0.05 -0.12 -0.02"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <link name="caster">
+    <visual><geometry><sphere radius="0.025"/></geometry><material name="dark"/></visual>
+  </link>
+  <joint name="caster_joint" type="fixed">
+    <parent link="base_link"/><child link="caster"/>
+    <origin xyz="-0.11 0 -0.045"/>
+  </joint>
+
+  <link name="lidar">
+    <visual><geometry><cylinder radius="0.035" length="0.04"/></geometry><material name="orange"/></visual>
+  </link>
+  <joint name="lidar_joint" type="fixed">
+    <parent link="base_link"/><child link="lidar"/>
+    <origin xyz="0.08 0 0.06"/>
+  </joint>
+</robot>

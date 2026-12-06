@@ -1,0 +1,5 @@
+# Parameters for param_talker. The first key is the NODE NAME.
+param_talker:
+  ros__parameters:
+    text: "Hello from a YAML file"
+    rate_hz: 1.0
