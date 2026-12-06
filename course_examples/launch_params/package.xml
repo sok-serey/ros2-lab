@@ -1,23 +1,23 @@
-  <?xml version="1.0"?>
-  <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
-  <package format="3">
-    <name>launch_params</name>
-    <version>1.0.0</version>
-    <description>Session 4 - launch files and parameters</description>
-    <maintainer email="sokserey@todo.todo">SREY Sokserey</maintainer>
-    <license>Apache-2.0</license>
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>launch_params</name>
+  <version>1.0.0</version>
+  <description>Session 4 - launch files and parameters</description>
+  <maintainer email="sokserey@todo.todo">SREY Sokserey</maintainer>
+  <license>Apache-2.0</license>
 
-    <exec_depend>rclpy</exec_depend>
-    <exec_depend>std_msgs</exec_depend>
-<exec_depend>launch</exec_depend>
-<exec_depend>launch_ros</exec_depend>
-<exec_depend>turtlebot3_gazebo</exec_depend>
-<exec_depend>tb3_basics</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>turtlebot3_gazebo</exec_depend>
+  <exec_depend>tb3_basics</exec_depend>
 
-    <test_depend>ament_flake8</test_depend>
-    <test_depend>python3-pytest</test_depend>
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>python3-pytest</test_depend>
 
-    <export>
-      <build_type>ament_python</build_type>
-    </export>
-  </package>
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

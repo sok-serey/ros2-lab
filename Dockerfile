@@ -68,7 +68,10 @@ RUN (userdel -r ubuntu 2>/dev/null || true) \
 COPY course_examples /opt/course/examples
 COPY rootfs/ /
 
-RUN chmod +x /usr/local/bin/*
+# Files edited on Windows may have CRLF line endings, which break shell scripts in Linux
+RUN find /usr/local/bin /etc/ros2-lab /etc/supervisor/conf.d /usr/share/novnc/index.html /opt/course/examples \
+      -type f -exec sed -i 's/\r$//' {} + \
+    && chmod +x /usr/local/bin/*
 RUN sudo -H -u ${USERNAME} code-server --install-extension ms-python.python || true
 RUN sudo -H -u ${USERNAME} rosdep update --rosdistro jazzy || true
 
